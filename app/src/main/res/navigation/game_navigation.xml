@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/game_navigation"
+    app:startDestination="@id/itemHome">
+
+    <fragment
+        android:id="@+id/itemHome"
+        android:name="com.anmp.anmpc_160423076.MainFragment"
+        android:label="Main Screen"
+        tools:layout="@layout/fragment_main" >
+        <action
+            android:id="@+id/actionGameFragment"
+            app:destination="@id/gameFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right" />
+        <action
+            android:id="@+id/actionOptionFragment"
+            app:destination="@id/optionFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.anmp.anmpc_160423076.GameFragment"
+        android:label="Game Screen"
+        tools:layout="@layout/fragment_game" >
+        <argument
+            android:name="player_name"
+            app:argType="string" />
+        <action
+            android:id="@+id/gameToMainFragment"
+            app:destination="@id/itemHome"
+            app:popUpTo="@id/itemHome" />
+        <action
+            android:id="@+id/actionResultFragment"
+            app:destination="@id/resultFragment"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.anmp.anmpc_160423076.ResultFragment"
+        android:label="Result Screen"
+        tools:layout="@layout/fragment_result">
+        <argument
+            android:name="totalScore"
+            app:argType="integer"
+            android:defaultValue="0" />
+        <action
+            android:id="@+id/actionMainFragment"
+            app:destination="@id/itemHome"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/itemHistory"
+        android:name="com.anmp.anmpc_160423076.HistoryFragment"
+        android:label="History Screen"
+        tools:layout="@layout/fragment_history" />
+    <fragment
+        android:id="@+id/itemProfile"
+        android:name="com.anmp.anmpc_160423076.ProfileFragment"
+        android:label="Profile Screen"
+        tools:layout="@layout/fragment_profile" />
+    <dialog
+        android:id="@+id/optionFragment"
+        android:name="com.anmp.anmpc_160423076.OptionFragment"
+        android:label="Option Screen"
+        tools:layout="@layout/fragment_option" />
+</navigation>
