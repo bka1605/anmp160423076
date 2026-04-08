@@ -31,4 +31,6 @@ class ResultFragment : Fragment() {
             Navigation.findNavController(it).navigate(action)
         }
     }
+
+    //komen 1
 }
